@@ -1,0 +1,30 @@
+llm:
+  # Uses litellm — supports openai, anthropic, bedrock, ollama, local models, etc.
+  # See https://docs.litellm.ai/docs/providers for all supported providers.
+  # Examples:
+  #   model: gpt-4o                      (OpenAI)
+  #   model: anthropic/claude-sonnet-4-20250514  (Anthropic)
+  #   model: bedrock/anthropic.claude-3  (AWS Bedrock)
+  #   model: ollama/llama3               (Local via Ollama)
+  model: anthropic/claude-sonnet-4-20250514
+  api_key: YOUR_API_KEY_HERE
+  temperature: 0.7
+  max_tokens: 4096
+
+agent:
+  name: "Consciousness-Alpha"
+  max_iterations_per_cycle: 10
+  reflection_enabled: true
+
+scheduler:
+  tick_interval_seconds: 5
+  max_concurrent_subagents: 3
+
+knowledge:
+  store_path: data/knowledge
+  experience_path: data/experience
+
+priorities:
+  path: data/priorities/constitution.yaml
+  agent_can_propose_changes: true
+  agent_can_directly_edit: false
